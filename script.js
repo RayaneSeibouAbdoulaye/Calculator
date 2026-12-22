@@ -30,17 +30,34 @@ let resultatAffichage = false;
 const touchesChiffres = document.querySelectorAll('.chiffre');
 touchesChiffres.forEach(function (touche) {
     touche.addEventListener('click', function () {
+        if (resultatAffichage === true) {
+            affichage = '0';
+            resultatAffichage = false;
+        }
         if (affichage === '0') {
             affichage = touche.textContent;
         } else {
             affichage = affichage + touche.textContent;
         }
         document.querySelector('#ecran').textContent = affichage;
-    })
-})
+    });
+});
+
 const touchesOperateur = document.querySelectorAll('.operateur');
-touchesOperateur.forEach(function (touche) {
-    touche.addEventListener('click', function () {
+touche.addEventListener('click', function () {
+    touchesOperateur.forEach(function (touche) {
+
+        if (affichage === '0' && operateur !== null) {
+            operateur = touche.textContent;
+            return;
+        }
+        // chaîne (piège 1)
+        if (premierNombre !== null && operateur !== null && affichage !== '0') {
+            const resultat = operate(operateur, premierNombre, Number(affichage));
+            premierNombre = resultat;
+            affichage = String(resultat);
+            document.querySelector('#ecran').textContent = affichage;
+        }
         premierNombre = Number(affichage);
         operateur = touche.textContent;
         affichage = '0';
@@ -49,11 +66,19 @@ touchesOperateur.forEach(function (touche) {
 });
 
 document.querySelector('#egal').addEventListener('click', function () {
+    if (premierNombre === null || operateur === null) return;
+    deuxiemeNombre = Number(affichage);
+    const resultat = operate(operateur, premierNombre, deuxiemeNombre);
+    affichage = String(resultat);
+    document.querySelector('#ecran').textContent = affichage;
+    resultatAffichage = true;
+});
 
-    if (premierNombre === null || operateur === null) return; // garde : pas de calcul si une poche manque
-    deuxiemeNombre = Number(affichage); // ardoise → poche C (en nombre)
-    const resultat = operate(operateur, premierNombre, deuxiemeNombre); // lit poche B, calcule A et C
-    affichage = String(resultat); // réponse → ardoise (en texte)
-    document.querySelector('#ecran').textContent = affichage; // miroir écran
-    resultatAffichage = true; // drapeau "on vient d'afficher un résultat"
+document.querySelector('#clear').addEventListener('click', function () {
+    premierNombre = null;
+    operateur = null;
+    deuxiemeNombre = null;
+    affichage = '0';
+    resultatAffichage = false;
+    document.querySelector('#ecran').textContent = affichage;
 });
