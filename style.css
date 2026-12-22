@@ -1,0 +1,55 @@
+body {
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    padding-top: 49%;
+    background: #1e1e2e;
+}
+
+.calculatrice {
+    width: 320px;
+}
+
+
+#ecran {
+    background: #11111b;
+    color: #fff;
+    text-align: right;
+    font-size: 2rem;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    min-height: 60px;
+}
+
+#touches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+#touches button {
+    padding: 16px 0;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    background: #313244;
+    color: #fff;
+    cursor: pointer;
+}
+
+#touches button.operateur {
+    background: #f9e2af;
+    color: #1e1e2e;
+}
+
+#clear {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+
+#egal {
+    background: #a6e3a1;
+    color: #1e1e2e;
+    grid-column: span 4;
+}
