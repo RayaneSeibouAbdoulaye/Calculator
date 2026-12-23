@@ -39,7 +39,7 @@ body {
 }
 
 #touches button.operateur {
-    background: #f9e2af;
+    background: blanchedalmond;
     color: #1e1e2e;
 }
 
@@ -54,7 +54,7 @@ body {
     grid-column: span 4;
 }
 
-.point {
-    grid-column: span 4;
+.point{
+        grid-column: span 4;
 
 }
